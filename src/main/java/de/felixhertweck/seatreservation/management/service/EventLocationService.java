@@ -169,7 +169,7 @@ public class EventLocationService {
                         ManagerResolutionUtils.resolveManagers(
                                 userRepository, dto.getManagerIds(), "event location"));
         // Set markers after location is created to avoid circular dependency
-        location.setMarkers(convertToMarkerEntities(dto.getmarkers(), location));
+        location.setMarkers(convertToMarkerEntities(dto.getMarkers(), location));
         Map<String, EventLocationArea> areasByName = new LinkedHashMap<>();
         applyAreaDtos(dto.getAreas(), location, areasByName);
         eventLocationRepository.persist(location);

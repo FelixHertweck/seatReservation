@@ -41,7 +41,6 @@ import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import de.felixhertweck.seatreservation.common.exception.DuplicateUserException;
 import de.felixhertweck.seatreservation.common.exception.RegistrationDisabledException;
 import de.felixhertweck.seatreservation.common.exception.ValidationException;
@@ -69,6 +68,8 @@ import io.vertx.core.json.JsonObject;
 import io.vertx.ext.web.RoutingContext;
 import org.eclipse.microprofile.openapi.annotations.responses.APIResponse;
 import org.jboss.logging.Logger;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 
 /**
  * REST resource for passkey (WebAuthn) authentication. The cryptographic ceremony is delegated to
@@ -238,7 +239,7 @@ public class WebAuthnResource {
             registration =
                     objectMapper.readValue(
                             registrationJson.encode(), WebAuthnRegistrationStartDTO.class);
-        } catch (com.fasterxml.jackson.core.JsonProcessingException e) {
+        } catch (tools.jackson.core.JacksonException e) {
             throw new ValidationException("Invalid registration details", e);
         }
         Set<ConstraintViolation<WebAuthnRegistrationStartDTO>> violations =
@@ -431,7 +432,7 @@ public class WebAuthnResource {
         }
         try {
             return new JsonObject(RAW_JSON_MAPPER.readValue(body, java.util.Map.class));
-        } catch (com.fasterxml.jackson.core.JsonProcessingException e) {
+        } catch (JacksonException e) {
             throw new ValidationException("Invalid JSON body", e);
         }
     }

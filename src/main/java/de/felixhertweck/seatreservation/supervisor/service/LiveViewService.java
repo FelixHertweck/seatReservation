@@ -19,7 +19,6 @@
  */
 package de.felixhertweck.seatreservation.supervisor.service;
 
-import java.io.IOException;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
@@ -32,9 +31,6 @@ import java.util.stream.Collectors;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.SerializationFeature;
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import de.felixhertweck.seatreservation.common.exception.AccessDeniedException;
 import de.felixhertweck.seatreservation.model.entity.BoxOfficeGuestInfo;
 import de.felixhertweck.seatreservation.model.entity.Event;
@@ -53,6 +49,9 @@ import de.felixhertweck.seatreservation.utils.AuthenticatedUser;
 import io.quarkus.arc.Lock;
 import io.quarkus.websockets.next.WebSocketConnection;
 import org.jboss.logging.Logger;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.cfg.DateTimeFeature;
+import tools.jackson.databind.json.JsonMapper;
 
 @ApplicationScoped
 public class LiveViewService {
@@ -77,10 +76,9 @@ public class LiveViewService {
     private final ObjectMapper objectMapper;
 
     public LiveViewService() {
-        this.objectMapper = new ObjectMapper();
-        this.objectMapper.registerModule(new JavaTimeModule());
         // Serialize Instant as ISO-8601 string, not as timestamp
-        this.objectMapper.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
+        this.objectMapper =
+                JsonMapper.builder().disable(DateTimeFeature.WRITE_DATES_AS_TIMESTAMPS).build();
     }
 
     /**
@@ -250,7 +248,7 @@ public class LiveViewService {
                     .await()
                     .atMost(SEND_TIMEOUT);
             return true;
-        } catch (IOException | RuntimeException e) {
+        } catch (RuntimeException e) {
             LOG.error("Error sending message to connection for event " + eventId, e);
             return false;
         }

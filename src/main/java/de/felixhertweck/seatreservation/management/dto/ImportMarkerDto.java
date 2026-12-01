@@ -47,11 +47,6 @@ public class ImportMarkerDto {
         this.coordinate = coordinate;
     }
 
-    public ImportMarkerDto(String label, Integer xCoordinate, Integer yCoordinate) {
-        this.label = label;
-        this.coordinate = new CoordinateDTO(xCoordinate, yCoordinate);
-    }
-
     public String getLabel() {
         return label;
     }

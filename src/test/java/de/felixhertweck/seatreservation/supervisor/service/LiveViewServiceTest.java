@@ -50,6 +50,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Mockito;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 
 @QuarkusTest
 class LiveViewServiceTest {
@@ -223,15 +225,11 @@ class LiveViewServiceTest {
         java.lang.reflect.Field mapperField =
                 LiveViewService.class.getDeclaredField("objectMapper");
         mapperField.setAccessible(true);
-        com.fasterxml.jackson.databind.ObjectMapper originalMapper =
-                (com.fasterxml.jackson.databind.ObjectMapper) mapperField.get(realInstance);
+        ObjectMapper originalMapper = (ObjectMapper) mapperField.get(realInstance);
 
-        com.fasterxml.jackson.databind.ObjectMapper mockMapper =
-                Mockito.mock(com.fasterxml.jackson.databind.ObjectMapper.class);
+        ObjectMapper mockMapper = Mockito.mock(ObjectMapper.class);
         Mockito.when(mockMapper.writeValueAsString(Mockito.any()))
-                .thenThrow(
-                        new com.fasterxml.jackson.core.JsonProcessingException(
-                                "Test IOException") {});
+                .thenThrow(new JacksonException("Test IOException") {});
 
         mapperField.set(realInstance, mockMapper);
 
@@ -295,16 +293,12 @@ class LiveViewServiceTest {
         java.lang.reflect.Field mapperField =
                 LiveViewService.class.getDeclaredField("objectMapper");
         mapperField.setAccessible(true);
-        com.fasterxml.jackson.databind.ObjectMapper originalMapper =
-                (com.fasterxml.jackson.databind.ObjectMapper) mapperField.get(realInstance);
+        ObjectMapper originalMapper = (ObjectMapper) mapperField.get(realInstance);
 
-        // Mock the mapper to throw a JsonProcessingException (which is a subclass of IOException)
-        com.fasterxml.jackson.databind.ObjectMapper mockMapper =
-                Mockito.mock(com.fasterxml.jackson.databind.ObjectMapper.class);
+        // Mock the mapper to throw an (unchecked) JacksonException
+        ObjectMapper mockMapper = Mockito.mock(ObjectMapper.class);
         Mockito.when(mockMapper.writeValueAsString(Mockito.any()))
-                .thenThrow(
-                        new com.fasterxml.jackson.core.JsonProcessingException(
-                                "Simulated IOException") {});
+                .thenThrow(new JacksonException("Simulated IOException") {});
 
         // Inject the mock mapper
         mapperField.set(realInstance, mockMapper);

@@ -73,6 +73,8 @@ class UuidMigrationSchemaValidationTest {
             return Map.of(
                     "quarkus.hibernate-orm.schema-management.strategy", "validate",
                     "quarkus.hibernate-orm.sql-load-script", "no-file",
+                    // Dev Services DB may still hold a previous profile's schema
+                    "quarkus.flyway.clean-at-start", "true",
                     "quarkus.flyway.migrate-at-start", "true",
                     "quarkus.flyway.baseline-on-migrate", "true",
                     "quarkus.flyway.baseline-version", "1");

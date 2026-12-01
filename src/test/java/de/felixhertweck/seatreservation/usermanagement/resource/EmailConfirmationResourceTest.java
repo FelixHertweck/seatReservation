@@ -27,7 +27,6 @@ import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.containsString;
 import static org.mockito.Mockito.*;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import de.felixhertweck.seatreservation.usermanagement.dto.VerifyEmailCodeRequestDto;
 import de.felixhertweck.seatreservation.usermanagement.exceptions.VerificationCodeNotFoundException;
 import de.felixhertweck.seatreservation.usermanagement.exceptions.VerifyTokenExpiredException;
@@ -38,6 +37,7 @@ import io.restassured.http.ContentType;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
+import tools.jackson.databind.ObjectMapper;
 
 @QuarkusTest
 class EmailConfirmationResourceTest {

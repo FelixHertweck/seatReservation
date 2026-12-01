@@ -54,13 +54,12 @@ public class SeatRequestDTO {
             String seatNumber,
             String seatRow,
             UUID eventLocationId,
-            int xCoordinate,
-            int yCoordinate,
+            CoordinateDTO coordinate,
             UUID entranceId,
             UUID areaId) {
         this.seatNumber = seatNumber;
         this.eventLocationId = eventLocationId;
-        this.coordinate = new CoordinateDTO(xCoordinate, yCoordinate);
+        this.coordinate = coordinate;
         this.seatRow = seatRow;
         this.entranceId = entranceId;
         this.areaId = areaId;

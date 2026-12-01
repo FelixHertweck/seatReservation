@@ -25,8 +25,6 @@ import java.util.Base64;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import de.felixhertweck.seatreservation.security.exceptions.AltchaVerificationException;
 import io.quarkus.redis.datasource.RedisDataSource;
 import io.quarkus.redis.datasource.keys.KeyCommands;
@@ -34,6 +32,8 @@ import io.quarkus.redis.datasource.value.ValueCommands;
 import org.altcha.altcha.v1.Altcha;
 import org.eclipse.microprofile.config.inject.ConfigProperty;
 import org.jboss.logging.Logger;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 
 @ApplicationScoped
 public class AltchaService {
@@ -154,7 +154,7 @@ public class AltchaService {
             byte[] decoded = Base64.getDecoder().decode(base64Payload.trim());
             JsonNode root = objectMapper.readTree(new String(decoded, StandardCharsets.UTF_8));
             if (root.hasNonNull("signature")) {
-                return root.get("signature").asText();
+                return root.get("signature").asString();
             }
         } catch (Exception e) {
             LOG.warnf("Failed to decode ALTCHA payload JSON: %s", e.getMessage());

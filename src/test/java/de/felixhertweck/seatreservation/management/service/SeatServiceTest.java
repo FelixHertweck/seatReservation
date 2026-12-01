@@ -203,7 +203,12 @@ public class SeatServiceTest {
     void createSeat_Success_AsManager() {
         SeatRequestDTO dto =
                 new SeatRequestDTO(
-                        "B2", "Row 1", eventLocation.id, 2, 2, entranceA.id, areaParkett.id);
+                        "B2",
+                        "Row 1",
+                        eventLocation.id,
+                        new CoordinateDTO(2, 2),
+                        entranceA.id,
+                        areaParkett.id);
         when(eventLocationRepository.findByIdOptional(eventLocation.id))
                 .thenReturn(Optional.of(eventLocation));
         doAnswer(
@@ -232,7 +237,12 @@ public class SeatServiceTest {
     void createSeat_Success_AsAdmin() {
         SeatRequestDTO dto =
                 new SeatRequestDTO(
-                        "C3", "Row 1", eventLocation.id, 3, 3, entranceA.id, areaBalkon.id);
+                        "C3",
+                        "Row 1",
+                        eventLocation.id,
+                        new CoordinateDTO(3, 3),
+                        entranceA.id,
+                        areaBalkon.id);
 
         when(eventLocationRepository.findByIdOptional(eventLocation.id))
                 .thenReturn(Optional.of(eventLocation));
@@ -296,7 +306,8 @@ public class SeatServiceTest {
     @Test
     void createSeat_InvalidInput_AreaNotFound() {
         SeatRequestDTO dto =
-                new SeatRequestDTO("D4", "Row 1", eventLocation.id, 1, 1, null, id(999));
+                new SeatRequestDTO(
+                        "D4", "Row 1", eventLocation.id, new CoordinateDTO(1, 1), null, id(999));
 
         when(eventLocationRepository.findByIdOptional(eventLocation.id))
                 .thenReturn(Optional.of(eventLocation));
@@ -311,7 +322,12 @@ public class SeatServiceTest {
     void createSeat_InvalidInput_AreaBelongsToDifferentLocation() {
         SeatRequestDTO dto =
                 new SeatRequestDTO(
-                        "D4", "Row 1", eventLocation.id, 1, 1, null, areaInOtherLocation.id);
+                        "D4",
+                        "Row 1",
+                        eventLocation.id,
+                        new CoordinateDTO(1, 1),
+                        null,
+                        areaInOtherLocation.id);
 
         when(eventLocationRepository.findByIdOptional(eventLocation.id))
                 .thenReturn(Optional.of(eventLocation));
@@ -324,7 +340,8 @@ public class SeatServiceTest {
     @Test
     void createSeat_InvalidInput_EntranceNotFound() {
         SeatRequestDTO dto =
-                new SeatRequestDTO("D4", "Row 1", eventLocation.id, 1, 1, id(999), null);
+                new SeatRequestDTO(
+                        "D4", "Row 1", eventLocation.id, new CoordinateDTO(1, 1), id(999), null);
 
         when(eventLocationRepository.findByIdOptional(eventLocation.id))
                 .thenReturn(Optional.of(eventLocation));
@@ -340,7 +357,12 @@ public class SeatServiceTest {
     void createSeat_InvalidInput_EntranceBelongsToDifferentLocation() {
         SeatRequestDTO dto =
                 new SeatRequestDTO(
-                        "D4", "Row 1", eventLocation.id, 1, 1, entranceInOtherLocation.id, null);
+                        "D4",
+                        "Row 1",
+                        eventLocation.id,
+                        new CoordinateDTO(1, 1),
+                        entranceInOtherLocation.id,
+                        null);
 
         when(eventLocationRepository.findByIdOptional(eventLocation.id))
                 .thenReturn(Optional.of(eventLocation));
