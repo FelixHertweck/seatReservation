@@ -66,7 +66,7 @@ public class LoginRateLimitingTest {
         String username = "testuser";
         String password = "testpassword";
         String salt = "randomSalt";
-        String passwordHash = BcryptUtil.bcryptHash(password + salt);
+        String passwordHash = BcryptUtil.bcryptHash((password + salt).toCharArray());
 
         User user = new User();
         user.setUsername(username);
@@ -90,7 +90,7 @@ public class LoginRateLimitingTest {
         String correctPassword = "correctpassword";
         String wrongPassword = "wrongpassword";
         String salt = "randomSalt";
-        String passwordHash = BcryptUtil.bcryptHash(correctPassword + salt);
+        String passwordHash = BcryptUtil.bcryptHash((correctPassword + salt).toCharArray());
 
         User user = new User();
         user.setUsername(username);
@@ -113,7 +113,7 @@ public class LoginRateLimitingTest {
         String username = "testuser";
         String password = "testpassword";
         String salt = "randomSalt";
-        String passwordHash = BcryptUtil.bcryptHash(password + salt);
+        String passwordHash = BcryptUtil.bcryptHash((password + salt).toCharArray());
 
         User user = new User();
         user.setUsername(username);

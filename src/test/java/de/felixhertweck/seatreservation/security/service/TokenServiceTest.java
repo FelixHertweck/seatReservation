@@ -96,7 +96,8 @@ public class TokenServiceTest {
      * @return the persisted RefreshToken entity
      */
     private RefreshToken createTestRefreshToken(String tokenValue, User user) {
-        String tokenHash = io.quarkus.elytron.security.common.BcryptUtil.bcryptHash(tokenValue);
+        String tokenHash =
+                io.quarkus.elytron.security.common.BcryptUtil.bcryptHash(tokenValue.toCharArray());
         RefreshToken refreshToken =
                 new RefreshToken(
                         tokenHash, user, Instant.now(), Instant.now().plus(Duration.ofDays(7)));
@@ -355,7 +356,8 @@ public class TokenServiceTest {
 
         // Update the stored token hash to match
         storedToken.setTokenHash(
-                io.quarkus.elytron.security.common.BcryptUtil.bcryptHash("valid-token-value"));
+                io.quarkus.elytron.security.common.BcryptUtil.bcryptHash(
+                        "valid-token-value".toCharArray()));
         refreshTokenRepository.persist(storedToken);
 
         // When

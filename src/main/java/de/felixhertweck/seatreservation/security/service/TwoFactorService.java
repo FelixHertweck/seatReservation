@@ -580,7 +580,7 @@ public class TwoFactorService {
             String code = sb.toString();
             plainCodes.add(code);
 
-            String codeHash = BcryptUtil.bcryptHash(normalizeCode(code));
+            String codeHash = BcryptUtil.bcryptHash(normalizeCode(code).toCharArray());
             TwoFactorBackupCode backupCode = new TwoFactorBackupCode(user, codeHash);
             backupCodeRepository.persist(backupCode);
         }
@@ -595,7 +595,7 @@ public class TwoFactorService {
         String normalized = normalizeCode(code);
         List<TwoFactorBackupCode> unusedCodes = backupCodeRepository.findUnusedByUser(user);
         for (TwoFactorBackupCode backupCode : unusedCodes) {
-            if (BcryptUtil.matches(normalized, backupCode.getCodeHash())) {
+            if (BcryptUtil.matches(normalized.toCharArray(), backupCode.getCodeHash())) {
                 backupCode.setUsed(true);
                 backupCodeRepository.persist(backupCode);
                 return true;

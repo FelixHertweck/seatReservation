@@ -56,21 +56,19 @@ public class OutboundEmailRepository implements PanacheRepositoryBase<OutboundEm
      * @return the ids of the claimed messages, highest priority first, then oldest scheduled
      *     attempt
      */
-    @SuppressWarnings("unchecked")
     public List<UUID> claimDue(Instant now, int limit) {
-        List<Object> ids =
-                getEntityManager()
-                        .createNativeQuery(
-                                "UPDATE outbound_emails SET status = 'SENDING', updated_at = ?1"
-                                    + " WHERE id IN (  SELECT id FROM outbound_emails  WHERE status"
-                                    + " = 'PENDING' AND next_attempt_at <= ?1  ORDER BY CASE"
-                                    + " priority WHEN 'TRANSACTIONAL' THEN 1 WHEN 'BULK' THEN 2"
-                                    + " ELSE 3 END ASC, next_attempt_at ASC  LIMIT ?2  FOR UPDATE"
-                                    + " SKIP LOCKED) RETURNING id")
-                        .setParameter(1, now)
-                        .setParameter(2, limit)
-                        .getResultList();
-        return ids.stream().map(id -> (UUID) id).toList();
+        return getEntityManager()
+                .createNativeQuery(
+                        "UPDATE outbound_emails SET status = 'SENDING', updated_at = ?1"
+                                + " WHERE id IN (  SELECT id FROM outbound_emails  WHERE status"
+                                + " = 'PENDING' AND next_attempt_at <= ?1  ORDER BY CASE"
+                                + " priority WHEN 'TRANSACTIONAL' THEN 1 WHEN 'BULK' THEN 2"
+                                + " ELSE 3 END ASC, next_attempt_at ASC  LIMIT ?2  FOR UPDATE"
+                                + " SKIP LOCKED) RETURNING id",
+                        UUID.class)
+                .setParameter(1, now)
+                .setParameter(2, limit)
+                .getResultList();
     }
 
     /**

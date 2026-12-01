@@ -62,7 +62,7 @@ public class AuthServiceCaseInsensitiveLoginTest {
                         "caselogin@example.com",
                         true,
                         false,
-                        BcryptUtil.bcryptHash(PASSWORD + salt),
+                        BcryptUtil.bcryptHash((PASSWORD + salt).toCharArray()),
                         salt,
                         "Case",
                         "Login",
