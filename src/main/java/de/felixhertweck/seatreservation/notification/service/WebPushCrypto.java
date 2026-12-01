@@ -49,8 +49,8 @@ import javax.crypto.Mac;
 import javax.crypto.spec.GCMParameterSpec;
 import javax.crypto.spec.SecretKeySpec;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import de.felixhertweck.seatreservation.utils.SecurityUtils;
+import tools.jackson.databind.ObjectMapper;
 
 /**
  * Implements the two pieces of cryptography needed to deliver a Web Push message: payload
@@ -273,7 +273,7 @@ final class WebPushCrypto {
 
             String jwt = signingInput + "." + base64Url(signature.sign());
             return "vapid t=" + jwt + ", k=" + publicKeyBase64Url;
-        } catch (com.fasterxml.jackson.core.JsonProcessingException e) {
+        } catch (tools.jackson.core.JacksonException e) {
             throw new GeneralSecurityException("Failed to build VAPID JWT claims", e);
         }
     }

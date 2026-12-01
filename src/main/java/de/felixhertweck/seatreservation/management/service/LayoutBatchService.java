@@ -30,8 +30,6 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import de.felixhertweck.seatreservation.common.exception.ValidationException;
 import de.felixhertweck.seatreservation.management.dto.AreaRequestDTO;
 import de.felixhertweck.seatreservation.management.dto.EntranceRequestDTO;
@@ -52,6 +50,8 @@ import de.felixhertweck.seatreservation.model.repository.LayoutChangeLogReposito
 import de.felixhertweck.seatreservation.model.repository.SeatRepository;
 import de.felixhertweck.seatreservation.utils.AuthenticatedUser;
 import org.jboss.logging.Logger;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 
 /**
  * Applies an ordered list of layout operations to one event location. Every operation is delegated
@@ -331,7 +331,7 @@ public class LayoutBatchService {
     private String toJson(LayoutOperationDTO op) {
         try {
             return objectMapper.writeValueAsString(op);
-        } catch (JsonProcessingException e) {
+        } catch (JacksonException e) {
             throw new IllegalStateException("Could not serialize layout operation", e);
         }
     }

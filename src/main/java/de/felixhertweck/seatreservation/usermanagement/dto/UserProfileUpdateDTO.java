@@ -31,7 +31,6 @@ import org.eclipse.microprofile.openapi.annotations.media.Schema;
 @RegisterForReflection
 public class UserProfileUpdateDTO {
     // Null only for accounts an admin verified without an email; otherwise rejected by the service.
-    @NoHtmlSanitize
     @Schema(nullable = true)
     @Email(regexp = "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$", message = "Invalid email format")
     private final String email;
@@ -43,11 +42,10 @@ public class UserProfileUpdateDTO {
     private final String lastname;
 
     @Size(min = PasswordPolicy.MIN_LENGTH, message = PasswordPolicy.MIN_LENGTH_MESSAGE)
-    @NoHtmlSanitize
     private final String password;
 
     // Required only when changing the email address while 2FA is enabled
-    @NoHtmlSanitize private final String twoFactorCode;
+    private final String twoFactorCode;
 
     public String getEmail() {
         return email;
@@ -72,9 +70,9 @@ public class UserProfileUpdateDTO {
     public UserProfileUpdateDTO(
             String firstname,
             String lastname,
-            String password,
-            String email,
-            String twoFactorCode) {
+            @NoHtmlSanitize String password,
+            @NoHtmlSanitize String email,
+            @NoHtmlSanitize String twoFactorCode) {
         this.firstname = firstname;
         this.lastname = lastname;
         this.password = password;

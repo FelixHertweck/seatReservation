@@ -29,7 +29,6 @@ import io.quarkus.runtime.annotations.RegisterForReflection;
 
 @RegisterForReflection
 public class AdminUserUpdateDTO {
-    @NoHtmlSanitize
     @Email(regexp = "^$|^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$", message = "Invalid email format")
     private final String email;
 
@@ -45,7 +44,7 @@ public class AdminUserUpdateDTO {
     @NotNull(message = "Lastname cannot be null")
     private final String lastname;
 
-    @NoHtmlSanitize private final String password;
+    private final String password;
 
     @NotNull(message = "tags cannot be null")
     private final Set<String> tags;
@@ -89,8 +88,8 @@ public class AdminUserUpdateDTO {
     public AdminUserUpdateDTO(
             String firstname,
             String lastname,
-            String password,
-            String email,
+            @NoHtmlSanitize String password,
+            @NoHtmlSanitize String email,
             Boolean sendEmailVerification,
             Boolean emailVerified,
             Set<String> roles,

@@ -27,6 +27,9 @@ import java.lang.annotation.Target;
 /**
  * Annotation to mark fields or parameters that should not be sanitized for HTML content. Use this
  * annotation when you want to preserve HTML markup in string fields or parameters.
+ *
+ * <p>For DTOs bound via their constructor (records, final fields), annotate the constructor
+ * parameter: Jackson 3 does not carry field annotations over to it.
  */
 @Target({ElementType.FIELD, ElementType.PARAMETER})
 @Retention(RetentionPolicy.RUNTIME)

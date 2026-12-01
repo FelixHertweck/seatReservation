@@ -27,6 +27,7 @@ import jakarta.transaction.Transactional;
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.CoreMatchers.is;
 
+import de.felixhertweck.seatreservation.common.dto.CoordinateDTO;
 import de.felixhertweck.seatreservation.management.dto.SeatRequestDTO;
 import de.felixhertweck.seatreservation.model.entity.Event;
 import de.felixhertweck.seatreservation.model.entity.EventLocation;
@@ -236,7 +237,12 @@ public class SeatResourceTest {
         given().contentType("application/json")
                 .body(
                         new SeatRequestDTO(
-                                "A2", "R: 2", testLocation.id, 1, 2, entranceA.id, areaParkett.id))
+                                "A2",
+                                "R: 2",
+                                testLocation.id,
+                                new CoordinateDTO(1, 2),
+                                entranceA.id,
+                                areaParkett.id))
                 .when()
                 .post("/api/manager/seats")
                 .then()
@@ -278,7 +284,12 @@ public class SeatResourceTest {
         given().contentType("application/json")
                 .body(
                         new SeatRequestDTO(
-                                "A3", "R: 2", testLocation.id, 1, 3, entranceA.id, areaBalkon.id))
+                                "A3",
+                                "R: 2",
+                                testLocation.id,
+                                new CoordinateDTO(1, 3),
+                                entranceA.id,
+                                areaBalkon.id))
                 .when()
                 .put("/api/manager/seats/" + testSeat.id)
                 .then()
@@ -300,7 +311,12 @@ public class SeatResourceTest {
         given().contentType("application/json")
                 .body(
                         new SeatRequestDTO(
-                                "A1", "R: 5", testLocation.id, 1, 1, entranceB.id, areaLoge.id))
+                                "A1",
+                                "R: 5",
+                                testLocation.id,
+                                new CoordinateDTO(1, 1),
+                                entranceB.id,
+                                areaLoge.id))
                 .when()
                 .put("/api/manager/seats/" + testSeat.id)
                 .then()
@@ -338,8 +354,7 @@ public class SeatResourceTest {
                                         "B1",
                                         "R: 7",
                                         testLocation.id,
-                                        5,
-                                        6,
+                                        new CoordinateDTO(5, 6),
                                         entranceA.id,
                                         areaParkett.id))
                         .when()
@@ -353,7 +368,12 @@ public class SeatResourceTest {
         given().contentType("application/json")
                 .body(
                         new SeatRequestDTO(
-                                "B1", "R: 9", testLocation.id, 7, 8, entranceC.id, areaBalkon.id))
+                                "B1",
+                                "R: 9",
+                                testLocation.id,
+                                new CoordinateDTO(7, 8),
+                                entranceC.id,
+                                areaBalkon.id))
                 .when()
                 .put("/api/manager/seats/" + createdSeatId)
                 .then()
@@ -393,7 +413,12 @@ public class SeatResourceTest {
         given().contentType("application/json")
                 .body(
                         new SeatRequestDTO(
-                                "A3", "R: 2", testLocation.id, 1, 3, entranceA.id, areaBalkon.id))
+                                "A3",
+                                "R: 2",
+                                testLocation.id,
+                                new CoordinateDTO(1, 3),
+                                entranceA.id,
+                                areaBalkon.id))
                 .when()
                 .put("/api/manager/seats/" + id(999))
                 .then()

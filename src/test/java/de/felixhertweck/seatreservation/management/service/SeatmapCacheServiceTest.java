@@ -429,7 +429,9 @@ public class SeatmapCacheServiceTest {
         verify(seatRepository, times(1)).findByEventLocation(location);
         verify(seatRepository, times(1)).findByEventLocation(otherLocation);
 
-        SeatRequestDTO dto = new SeatRequestDTO("A1", "Row 1", otherLocationId, 1, 1, null, null);
+        SeatRequestDTO dto =
+                new SeatRequestDTO(
+                        "A1", "Row 1", otherLocationId, new CoordinateDTO(1, 1), null, null);
         seatService.updateSeatForManager(seat.id, dto, managerAuth);
 
         // Both the old and the new location's seats caches must be invalidated.

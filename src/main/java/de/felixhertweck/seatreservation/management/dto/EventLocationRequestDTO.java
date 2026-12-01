@@ -64,11 +64,11 @@ public class EventLocationRequestDTO {
         this.address = address;
     }
 
-    public List<ImportMarkerDto> getmarkers() {
+    public List<ImportMarkerDto> getMarkers() {
         return markers;
     }
 
-    public void setmarkers(List<ImportMarkerDto> markers) {
+    public void setMarkers(List<ImportMarkerDto> markers) {
         this.markers = markers;
     }
 

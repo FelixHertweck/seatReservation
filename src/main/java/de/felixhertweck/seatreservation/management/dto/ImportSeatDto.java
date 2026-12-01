@@ -44,26 +44,6 @@ public class ImportSeatDto {
         // Default constructor for serialization/deserialization
     }
 
-    public ImportSeatDto(String seatNumber, int xCoordinate, int yCoordinate, String seatRow) {
-        this.seatNumber = seatNumber;
-        this.coordinate = new CoordinateDTO(xCoordinate, yCoordinate);
-        this.seatRow = seatRow;
-    }
-
-    public ImportSeatDto(
-            String seatNumber,
-            int xCoordinate,
-            int yCoordinate,
-            String seatRow,
-            String entrance,
-            String area) {
-        this.seatNumber = seatNumber;
-        this.coordinate = new CoordinateDTO(xCoordinate, yCoordinate);
-        this.seatRow = seatRow;
-        this.entrance = entrance;
-        this.area = area;
-    }
-
     public String getSeatNumber() {
         return seatNumber;
     }

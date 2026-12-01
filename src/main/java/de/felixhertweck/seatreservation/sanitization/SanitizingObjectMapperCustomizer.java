@@ -21,28 +21,28 @@ package de.felixhertweck.seatreservation.sanitization;
 
 import jakarta.enterprise.context.ApplicationScoped;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.module.SimpleModule;
-import io.quarkus.jackson.ObjectMapperCustomizer;
+import io.quarkus.jackson.JsonMapperBuilderCustomizer;
 import org.jboss.logging.Logger;
+import tools.jackson.databind.json.JsonMapper;
+import tools.jackson.databind.module.SimpleModule;
 
 @ApplicationScoped
-public class SanitizingObjectMapperCustomizer implements ObjectMapperCustomizer {
+public class SanitizingObjectMapperCustomizer implements JsonMapperBuilderCustomizer {
 
     private static final Logger LOG = Logger.getLogger(SanitizingObjectMapperCustomizer.class);
 
     /**
-     * Customizes the ObjectMapper to add XSS sanitization for all String deserialization. Registers
+     * Customizes the JsonMapper to add XSS sanitization for all String deserialization. Registers
      * the XssSanitizingDeserializer to automatically sanitize string inputs.
      *
-     * @param objectMapper the ObjectMapper to customize
+     * @param builder the JsonMapper builder to customize
      */
     @Override
-    public void customize(ObjectMapper objectMapper) {
-        LOG.debugf("Customizing ObjectMapper for XSS sanitization.");
+    public void customize(JsonMapper.Builder builder) {
+        LOG.debugf("Customizing JsonMapper for XSS sanitization.");
         SimpleModule module = new SimpleModule();
         module.addDeserializer(String.class, new XssSanitizingDeserializer());
-        objectMapper.registerModule(module);
-        LOG.debug("XssSanitizingDeserializer registered with ObjectMapper.");
+        builder.addModule(module);
+        LOG.debug("XssSanitizingDeserializer registered with JsonMapper.");
     }
 }

@@ -23,13 +23,14 @@ import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.module.SimpleModule;
 import de.felixhertweck.seatreservation.sanitization.XssSanitizingDeserializer;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
+import tools.jackson.databind.module.SimpleModule;
 
 public class UserResourceXssTest {
 
@@ -42,10 +43,9 @@ public class UserResourceXssTest {
 
     @BeforeEach
     void setUp() {
-        objectMapper = new ObjectMapper();
         SimpleModule module = new SimpleModule();
         module.addDeserializer(String.class, new XssSanitizingDeserializer());
-        objectMapper.registerModule(module);
+        objectMapper = JsonMapper.builder().addModule(module).build();
     }
 
     private static Stream<Arguments> deserializationCases() {

@@ -623,10 +623,10 @@ public class EventLocationServiceTest {
 
         List<ImportMarkerDto> markers =
                 List.of(
-                        new ImportMarkerDto("Main Entrance", 100, 200),
-                        new ImportMarkerDto("Emergency Exit", 50, 250),
-                        new ImportMarkerDto("Stage", 150, 50));
-        dto.setmarkers(markers);
+                        new ImportMarkerDto("Main Entrance", new CoordinateDTO(100, 200)),
+                        new ImportMarkerDto("Emergency Exit", new CoordinateDTO(50, 250)),
+                        new ImportMarkerDto("Stage", new CoordinateDTO(150, 50)));
+        dto.setMarkers(markers);
 
         doAnswer(
                         invocation -> {
@@ -661,7 +661,7 @@ public class EventLocationServiceTest {
         EventLocationRequestDTO dto = new EventLocationRequestDTO();
         dto.setName("Simple Hall");
         dto.setAddress("Simple Street 1");
-        dto.setmarkers(null);
+        dto.setMarkers(null);
 
         doAnswer(
                         invocation -> {
@@ -691,7 +691,7 @@ public class EventLocationServiceTest {
         EventLocationRequestDTO dto = new EventLocationRequestDTO();
         dto.setName("Empty Markers Hall");
         dto.setAddress("Empty Street 1");
-        dto.setmarkers(Collections.emptyList());
+        dto.setMarkers(Collections.emptyList());
 
         doAnswer(
                         invocation -> {
@@ -720,10 +720,12 @@ public class EventLocationServiceTest {
 
         List<ImportMarkerDto> markerDtos =
                 List.of(
-                        new ImportMarkerDto("Test Marker 1", 0, 0),
-                        new ImportMarkerDto("Test Marker 2", -50, -100),
-                        new ImportMarkerDto("Test Marker 3", Integer.MAX_VALUE, Integer.MIN_VALUE));
-        dto.setmarkers(markerDtos);
+                        new ImportMarkerDto("Test Marker 1", new CoordinateDTO(0, 0)),
+                        new ImportMarkerDto("Test Marker 2", new CoordinateDTO(-50, -100)),
+                        new ImportMarkerDto(
+                                "Test Marker 3",
+                                new CoordinateDTO(Integer.MAX_VALUE, Integer.MIN_VALUE)));
+        dto.setMarkers(markerDtos);
 
         doAnswer(
                         invocation -> {

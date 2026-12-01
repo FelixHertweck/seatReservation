@@ -39,12 +39,10 @@ public class AdminUserCreationDto {
                             + " underscores and hyphens")
     private final String username;
 
-    @NoHtmlSanitize
     @Email(message = "Invalid email format")
     private final String email;
 
     @NotNull(message = "Password cannot be null")
-    @NoHtmlSanitize
     private final String password;
 
     @NotNull(message = "Firstname cannot be null")
@@ -104,10 +102,10 @@ public class AdminUserCreationDto {
 
     public AdminUserCreationDto(
             String username,
-            String email,
+            @NoHtmlSanitize String email,
             Boolean sendEmailVerification,
             Boolean emailVerified,
-            String password,
+            @NoHtmlSanitize String password,
             String firstname,
             String lastname,
             Set<String> roles,

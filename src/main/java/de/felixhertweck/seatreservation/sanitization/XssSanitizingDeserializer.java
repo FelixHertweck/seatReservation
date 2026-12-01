@@ -19,18 +19,15 @@
  */
 package de.felixhertweck.seatreservation.sanitization;
 
-import java.io.IOException;
-
-import com.fasterxml.jackson.core.JsonParser;
-import com.fasterxml.jackson.databind.BeanProperty;
-import com.fasterxml.jackson.databind.DeserializationContext;
-import com.fasterxml.jackson.databind.JsonDeserializer;
-import com.fasterxml.jackson.databind.deser.ContextualDeserializer;
-import com.fasterxml.jackson.databind.deser.std.StringDeserializer;
 import org.jboss.logging.Logger;
+import tools.jackson.core.JacksonException;
+import tools.jackson.core.JsonParser;
+import tools.jackson.databind.BeanProperty;
+import tools.jackson.databind.DeserializationContext;
+import tools.jackson.databind.ValueDeserializer;
+import tools.jackson.databind.deser.jdk.StringDeserializer;
 
-public class XssSanitizingDeserializer extends JsonDeserializer<String>
-        implements ContextualDeserializer {
+public class XssSanitizingDeserializer extends ValueDeserializer<String> {
 
     private static final Logger LOG = Logger.getLogger(XssSanitizingDeserializer.class);
 
@@ -41,10 +38,10 @@ public class XssSanitizingDeserializer extends JsonDeserializer<String>
      * @param p the JSON parser
      * @param ctxt the deserialization context
      * @return the sanitized string value
-     * @throws IOException if an I/O error occurs during parsing
+     * @throws JacksonException if parsing fails
      */
     @Override
-    public String deserialize(JsonParser p, DeserializationContext ctxt) throws IOException {
+    public String deserialize(JsonParser p, DeserializationContext ctxt) throws JacksonException {
         String value = StringDeserializer.instance.deserialize(p, ctxt);
         if (value == null) {
             LOG.debug("Deserialized value is null, returning null.");
@@ -67,10 +64,10 @@ public class XssSanitizingDeserializer extends JsonDeserializer<String>
      *
      * @param ctxt the deserialization context
      * @param property the bean property being deserialized
-     * @return a JsonDeserializer for String values, either sanitizing or standard
+     * @return a ValueDeserializer for String values, either sanitizing or standard
      */
     @Override
-    public JsonDeserializer<?> createContextual(
+    public ValueDeserializer<?> createContextual(
             DeserializationContext ctxt, BeanProperty property) {
         if (property != null && property.getAnnotation(NoHtmlSanitize.class) != null) {
             LOG.debugf(

@@ -43,8 +43,6 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.enterprise.event.Observes;
 import jakarta.enterprise.event.ObservesAsync;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import de.felixhertweck.seatreservation.common.events.EventCancelledEvent;
 import de.felixhertweck.seatreservation.common.events.EventCreatedEvent;
 import de.felixhertweck.seatreservation.common.events.EventDeletedEvent;
@@ -60,6 +58,8 @@ import org.bouncycastle.openssl.PEMParser;
 import org.bouncycastle.openssl.jcajce.JcaPEMKeyConverter;
 import org.eclipse.microprofile.config.inject.ConfigProperty;
 import org.jboss.logging.Logger;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 
 /**
  * Generates a Google Wallet "savetowallet" JWT for an EventTicketObject. The JWT is signed with
@@ -526,8 +526,10 @@ public class GoogleWalletPassGenerator extends AbstractWalletPassGenerator {
                             "Found %d Google Wallet ticket object(s) to expire for class ID %s",
                             resources.size(), fullClassId);
                     for (JsonNode resource : resources) {
-                        String objectId = resource.has("id") ? resource.get("id").asText() : null;
-                        String state = resource.has(STATE) ? resource.get(STATE).asText() : null;
+                        String objectId =
+                                resource.hasNonNull("id") ? resource.get("id").asString() : null;
+                        String state =
+                                resource.hasNonNull(STATE) ? resource.get(STATE).asString() : null;
                         if (objectId != null && !STATE_EXPIRED.equalsIgnoreCase(state)) {
                             expireEventTicketObjectById(objectId, accessToken);
                         }
@@ -847,7 +849,7 @@ public class GoogleWalletPassGenerator extends AbstractWalletPassGenerator {
         }
 
         JsonNode rootNode = objectMapper.readTree(response.body());
-        return rootNode.get("access_token").asText();
+        return rootNode.get("access_token").asString();
     }
 
     /**

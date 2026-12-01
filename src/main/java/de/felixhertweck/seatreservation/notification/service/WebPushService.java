@@ -37,10 +37,11 @@ import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import de.felixhertweck.seatreservation.model.entity.UserPushSubscription;
 import org.eclipse.microprofile.config.inject.ConfigProperty;
 import org.jboss.logging.Logger;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 
 /** Service for Web Push notification management and VAPID key handling. */
 @ApplicationScoped
@@ -187,7 +188,10 @@ public class WebPushService {
                         maskEndpoint(subscription), status);
             }
             return status;
-        } catch (IOException | GeneralSecurityException | IllegalArgumentException e) {
+        } catch (JacksonException
+                | GeneralSecurityException
+                | IllegalArgumentException
+                | IOException e) {
             LOG.error("Failed to send Web Push notification to " + maskEndpoint(subscription), e);
             return -1;
         } catch (InterruptedException e) {

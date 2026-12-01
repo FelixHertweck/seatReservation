@@ -33,8 +33,8 @@ import java.util.stream.Collectors;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import de.felixhertweck.seatreservation.wallet.dto.WalletPassData;
+import tools.jackson.databind.ObjectMapper;
 
 /**
  * Base class for PKPASS generators. Encapsulates common pass.json construction, manifest SHA-1

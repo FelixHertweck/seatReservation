@@ -22,7 +22,7 @@
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
     <quarkus.platform.artifact-id>quarkus-bom</quarkus.platform.artifact-id>
     <quarkus.platform.group-id>io.quarkus.platform</quarkus.platform.group-id>
-    <quarkus.platform.version>3.40.1.2</quarkus.platform.version>
+    <quarkus.platform.version>4.0.1</quarkus.platform.version>
     <surefire-plugin.version>3.6.1</surefire-plugin.version>
     <spotless.version>3.12.0</spotless.version>
     <license-plugin.version>2.9.0</license-plugin.version>
@@ -141,7 +141,7 @@
     <dependency>
       <groupId>io.quarkiverse.openpdf</groupId>
       <artifactId>quarkus-openpdf</artifactId>
-      <version>3.3.3</version>
+      <version>4.0.0</version>
       <exclusions>
         <!-- Exclude LGPL 2.1-only dependencies (not used and incompatible with native images) -->
         <exclusion>
@@ -233,10 +233,6 @@
     <dependency>
       <groupId>io.quarkus</groupId>
       <artifactId>quarkus-rest-jackson</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>com.fasterxml.jackson.datatype</groupId>
-      <artifactId>jackson-datatype-jsr310</artifactId>
     </dependency>
     <dependency>
       <groupId>io.quarkus</groupId>
