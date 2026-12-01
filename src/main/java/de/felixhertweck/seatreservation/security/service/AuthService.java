@@ -113,7 +113,7 @@ public class AuthService {
                 Base64.getUrlEncoder()
                         .withoutPadding()
                         .encodeToString(SecurityUtils.generateRandomBytes(32));
-        this.randomPasswordHash = BcryptUtil.bcryptHash(randomPassword);
+        this.randomPasswordHash = BcryptUtil.bcryptHash(randomPassword.toCharArray());
     }
 
     /**
@@ -238,7 +238,7 @@ public class AuthService {
             LOG.warnf("Authentication failed for username %s: User not found.", username);
 
             // Perform password hash comparison with random hash to mitigate timing attacks
-            BcryptUtil.matches(password, randomPasswordHash);
+            BcryptUtil.matches(password.toCharArray(), randomPasswordHash);
 
             loginAttemptRepository.recordAttempt(username, false);
             throw new AuthenticationFailedException("Failed to authenticate user: " + username);
@@ -250,7 +250,7 @@ public class AuthService {
 
             // Perform password hash comparison with random hash to mitigate timing attacks and
             // avoid leaking that this account has no password set.
-            BcryptUtil.matches(password, randomPasswordHash);
+            BcryptUtil.matches(password.toCharArray(), randomPasswordHash);
 
             loginAttemptRepository.recordAttempt(user, false);
             throw new AuthenticationFailedException("Failed to authenticate user: " + username);
@@ -306,7 +306,7 @@ public class AuthService {
             return false;
         }
         // Combine the provided password with the stored salt before hashing for comparison
-        return BcryptUtil.matches(password + passwordSalt, storedHash);
+        return BcryptUtil.matches((password + passwordSalt).toCharArray(), storedHash);
     }
 
     /**
@@ -496,7 +496,8 @@ public class AuthService {
         User user = resetToken.getUser();
 
         String salt = generateSalt();
-        String passwordHash = BcryptUtil.bcryptHash(confirmDTO.getNewPassword() + salt);
+        String passwordHash =
+                BcryptUtil.bcryptHash((confirmDTO.getNewPassword() + salt).toCharArray());
 
         user.setPasswordSalt(salt);
         user.setPasswordHash(passwordHash);

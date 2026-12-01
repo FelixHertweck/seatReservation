@@ -110,7 +110,7 @@ public class AuthServiceTest {
         String username = "testuser";
         String password = "testpassword";
         String salt = "randomSalt"; // Mock salt
-        String passwordHash = BcryptUtil.bcryptHash(password + salt);
+        String passwordHash = BcryptUtil.bcryptHash((password + salt).toCharArray());
 
         User user = new User();
         user.setUsername(username);
@@ -147,7 +147,7 @@ public class AuthServiceTest {
         String correctPassword = "correctpassword";
         String wrongPassword = "wrongpassword";
         String salt = "randomSalt"; // Mock salt
-        String passwordHash = BcryptUtil.bcryptHash(correctPassword + salt);
+        String passwordHash = BcryptUtil.bcryptHash((correctPassword + salt).toCharArray());
 
         User user = new User();
         user.setUsername(username);
@@ -170,7 +170,7 @@ public class AuthServiceTest {
         String username = "testuser";
         String password = "";
         String salt = "randomSalt";
-        String validPasswordHash = BcryptUtil.bcryptHash("validPassword" + salt);
+        String validPasswordHash = BcryptUtil.bcryptHash(("validPassword" + salt).toCharArray());
 
         User user = new User();
         user.setUsername(username);
@@ -213,7 +213,7 @@ public class AuthServiceTest {
         String username = "testuser";
         String password = "p@ssw0rd!#$%^&*()";
         String salt = "randomSalt";
-        String passwordHash = BcryptUtil.bcryptHash(password + salt);
+        String passwordHash = BcryptUtil.bcryptHash((password + salt).toCharArray());
 
         User user = new User();
         user.setUsername(username);

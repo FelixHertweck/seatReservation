@@ -130,7 +130,7 @@ public class TokenService {
                 java.util.Base64.getUrlEncoder()
                         .withoutPadding()
                         .encodeToString(SecurityUtils.generateRandomBytes(32));
-        String tokenHash = BcryptUtil.bcryptHash(tokenValue);
+        String tokenHash = BcryptUtil.bcryptHash(tokenValue.toCharArray());
 
         RefreshToken refreshToken =
                 new RefreshToken(
@@ -192,7 +192,7 @@ public class TokenService {
         }
 
         boolean isValid =
-                BcryptUtil.matches(tokenValue, storedToken.getTokenHash())
+                BcryptUtil.matches(tokenValue.toCharArray(), storedToken.getTokenHash())
                         && storedToken.getExpiresAt().isAfter(Instant.now());
         if (!isValid) {
             throw new JwtInvalidException(

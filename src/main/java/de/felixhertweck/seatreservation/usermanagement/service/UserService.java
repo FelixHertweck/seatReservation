@@ -372,7 +372,8 @@ public class UserService {
         String passwordHash = null;
         if (passwordProvided) {
             salt = generateSalt();
-            passwordHash = BcryptUtil.bcryptHash(userCreationDTO.getPassword() + salt);
+            passwordHash =
+                    BcryptUtil.bcryptHash((userCreationDTO.getPassword() + salt).toCharArray());
         } else {
             LOG.debugf(
                     "Creating user %s without a password (passkey-only account).",
@@ -525,7 +526,8 @@ public class UserService {
             existingUser.setPasswordSalt(newSalt);
             existingUser.setPasswordHash(
                     BcryptUtil.bcryptHash(
-                            password + newSalt)); // Hash the new password with new salt
+                            (password + newSalt)
+                                    .toCharArray())); // Hash the new password with new salt
             // Send password changed notification email
             LOG.debugf(
                     "Sending password changed notification to %s for user ID %s.",

@@ -449,7 +449,7 @@ public class TwoFactorServiceTest {
         user.setEmailEnabled(true);
 
         String rawBackupCode = "ABCD-1234";
-        String hash = BcryptUtil.bcryptHash("ABCD1234");
+        String hash = BcryptUtil.bcryptHash("ABCD1234".toCharArray());
         TwoFactorBackupCode backupCodeEntity = new TwoFactorBackupCode(user, hash);
         when(backupCodeRepository.findUnusedByUser(user)).thenReturn(List.of(backupCodeEntity));
 
@@ -707,7 +707,7 @@ public class TwoFactorServiceTest {
 
         String rawBackupCode = "ABCD-1234";
         String normalized = "ABCD1234";
-        String hash = BcryptUtil.bcryptHash(normalized);
+        String hash = BcryptUtil.bcryptHash(normalized.toCharArray());
         TwoFactorBackupCode backupCodeEntity = new TwoFactorBackupCode(user, hash);
 
         when(backupCodeRepository.findUnusedByUser(user)).thenReturn(List.of(backupCodeEntity));

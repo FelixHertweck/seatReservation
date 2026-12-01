@@ -466,7 +466,7 @@ public class UserServiceTest {
         assertNotNull(updatedUser);
         assertTrue(
                 BcryptUtil.matches(
-                        "newpassword" + existingUser.getPasswordSalt(),
+                        ("newpassword" + existingUser.getPasswordSalt()).toCharArray(),
                         existingUser.getPasswordHash()));
         verify(userRepository, times(1)).persist(existingUser);
         verify(emailService, never())
@@ -519,7 +519,7 @@ public class UserServiceTest {
                         "old@example.com",
                         true,
                         false,
-                        BcryptUtil.bcryptHash("oldpassword" + initialSalt),
+                        BcryptUtil.bcryptHash(("oldpassword" + initialSalt).toCharArray()),
                         initialSalt,
                         "John",
                         "Doe",
@@ -545,7 +545,7 @@ public class UserServiceTest {
         assertNotEquals(initialSalt, existingUser.getPasswordSalt());
         assertTrue(
                 BcryptUtil.matches(
-                        "newpassword" + existingUser.getPasswordSalt(),
+                        ("newpassword" + existingUser.getPasswordSalt()).toCharArray(),
                         existingUser.getPasswordHash()));
     }
 
@@ -626,7 +626,7 @@ public class UserServiceTest {
         assertEquals("Name", updatedUser.lastname());
         assertTrue(
                 BcryptUtil.matches(
-                        "newpass" + existingUser.getPasswordSalt(),
+                        ("newpass" + existingUser.getPasswordSalt()).toCharArray(),
                         existingUser.getPasswordHash()));
         assertEquals("old@example.com", updatedUser.email());
         verify(userRepository, times(1)).persist(existingUser);
@@ -1141,7 +1141,7 @@ public class UserServiceTest {
         assertNotNull(updatedUser);
         assertTrue(
                 BcryptUtil.matches(
-                        "newpassword" + existingUser.getPasswordSalt(),
+                        ("newpassword" + existingUser.getPasswordSalt()).toCharArray(),
                         existingUser.getPasswordHash()));
         verify(userRepository, times(1)).persist(existingUser);
         verify(emailService, never())
